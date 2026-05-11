@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AccessLoo | Know Before You Go</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;background:#fff;line-height:1.7;}
+    a{text-decoration:none;color:inherit;}
+
+    :root{
+      --yellow:   #FFD100;
+      --yellow-dk:#C9A800;
+      --yellow-lt:#FFFDE7;
+      --yellow-md:#FFF4B0;
+      --navy:     #1a1a2e;
+      --charcoal: #2d2d2d;
+      --white:    #ffffff;
+      --muted:    #5a5a72;
+      --border:   #E8D800;
+      --radius:   10px;
+      --shadow:   0 4px 22px rgba(0,0,0,0.09);
+    }
+
+    .container{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+    /* BUTTONS */
+    .btn-primary{
+      display:inline-block;
+      background:var(--navy);color:var(--yellow);
+      padding:14px 36px;border-radius:6px;font-size:1rem;font-weight:800;
+      letter-spacing:0.3px;border:none;cursor:pointer;
+      transition:background .2s,transform .15s,box-shadow .2s;
+      box-shadow:0 3px 14px rgba(26,26,46,0.30);
+    }
+    .btn-primary:hover{background:#2e2e50;transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,26,46,0.35);}
+
+    .btn-secondary{
+      display:inline-block;
+      background:var(--yellow);color:var(--navy);
+      padding:14px 36px;border-radius:6px;font-size:1rem;font-weight:800;
+      letter-spacing:0.3px;border:2px solid var(--yellow-dk);cursor:pointer;
+      transition:background .2s,transform .15s;
+    }
+    .btn-secondary:hover{background:var(--yellow-dk);transform:translateY(-2px);}
+
+    .btn-outline{
+      display:inline-block;
+      border:2px solid var(--navy);color:var(--navy);
+      padding:12px 34px;border-radius:6px;font-size:1rem;font-weight:700;
+      transition:background .2s,color .2s;
+    }
+    .btn-outline:hover{background:var(--navy);color:var(--yellow);}
+
+    /* LABELS */
+    .section-tag{
+      display:inline-block;background:var(--yellow);color:var(--navy);
+      font-size:0.74rem;font-weight:800;letter-spacing:1.6px;
+      text-transform:uppercase;padding:5px 14px;border-radius:4px;margin-bottom:14px;
+    }
+    .section-title{font-size:clamp(1.65rem,3vw,2.25rem);font-weight:900;line-height:1.2;color:var(--navy);margin-bottom:16px;}
+    .section-sub{font-size:1rem;color:var(--muted);max-width:560px;margin:0 auto 48px;line-height:1.7;}
+
+    /* NAV */
+    nav{
+      position:sticky;top:0;z-index:100;
+      background:var(--white);
+      border-bottom:3px solid var(--yellow);
+      padding:16px 0;
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-size:1.4rem;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:10px;letter-spacing:-0.3px;}
+    .logo-icon{font-size:1.4rem;line-height:1;}
+    .nav-links{display:flex;gap:32px;align-items:center;}
+    .nav-links a{font-size:0.9rem;color:var(--navy);font-weight:600;opacity:.65;transition:opacity .2s;}
+    .nav-links a:hover{opacity:1;}
+    .nav-cta{
+      background:var(--yellow);color:var(--navy);
+      padding:9px 22px;border-radius:6px;font-size:0.88rem;font-weight:800;
+      border:2px solid var(--yellow-dk);
+      transition:background .2s;opacity:1!important;letter-spacing:0.2px;
+    }
+    .nav-cta:hover{background:var(--yellow-dk);}
+
+    /* HERO */
+    .hero{
+      background:var(--white);
+      padding:80px 0 0;text-align:center;overflow:hidden;position:relative;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--yellow-lt);border:1.5px solid var(--border);
+      border-radius:4px;padding:6px 16px;font-size:0.8rem;font-weight:700;
+      margin-bottom:30px;color:var(--charcoal);letter-spacing:0.3px;
+    }
+    .hero h1{
+      font-size:clamp(2rem,5.5vw,3.4rem);font-weight:900;line-height:1.12;
+      margin-bottom:10px;color:var(--navy);
+    }
+    .hero h1 .tagline{
+      display:inline-block;
+      background:var(--yellow);color:var(--navy);
+      padding:3px 16px;border-radius:5px;
+      margin-top:6px;
+    }
+    .hero-sub{font-size:1.08rem;color:var(--muted);max-width:560px;margin:20px auto 36px;line-height:1.75;}
+    .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+    /* MAP MOCK */
+    .hero-visual{margin-top:60px;display:flex;justify-content:center;}
+    .map-mock{
+      background:#fff;border-radius:12px 12px 0 0;
+      width:100%;max-width:700px;
+      box-shadow:0 0 0 3px var(--yellow),0 20px 56px rgba(0,0,0,0.13);
+      overflow:hidden;
+    }
+    .map-bar{
+      background:#fafafa;padding:12px 16px;
+      display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--yellow);
+    }
+    .map-search{
+      flex:1;background:#fff;border:2px solid var(--yellow);
+      border-radius:6px;padding:8px 14px;font-size:0.88rem;color:#555;font-family:inherit;
+    }
+    .map-btn{
+      background:var(--navy);color:var(--yellow);
+      padding:8px 20px;border-radius:6px;font-size:0.85rem;font-weight:800;
+      cursor:pointer;white-space:nowrap;border:none;font-family:inherit;
+    }
+    .map-body{height:256px;background:#f3f5f2;position:relative;overflow:hidden;}
+    .map-grid{
+      position:absolute;inset:0;
+      background-image:
+        linear-gradient(rgba(180,160,0,0.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(180,160,0,0.09) 1px,transparent 1px);
+      background-size:40px 40px;
+    }
+    .map-road{position:absolute;background:rgba(255,255,255,0.85);}
+    .map-road-h{height:13px;left:0;right:0;}
+    .map-road-v{width:13px;top:0;bottom:0;}
+
+    .map-pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;}
+    .pin-body{
+      width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 3px 8px rgba(0,0,0,0.22);
+    }
+    .pin-body span{transform:rotate(45deg);font-size:0.75rem;color:#fff;font-weight:800;}
+    .pin-green .pin-body{background:#218c55;}
+    .pin-amber .pin-body{background:#c47b00;}
+    .pin-red   .pin-body{background:#c0392b;}
+
+    .pin-tags{display:flex;flex-direction:column;gap:3px;align-items:center;margin-top:4px;}
+    .pin-tag{
+      background:#fff;border:1.5px solid var(--yellow);color:var(--navy);
+      font-size:0.61rem;font-weight:700;padding:2px 7px;border-radius:4px;
+      white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,0.10);
+    }
+    .map-tooltip{
+      position:absolute;background:#fff;border-radius:10px;padding:12px 16px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.13);font-size:0.8rem;
+      bottom:148px;left:50%;transform:translateX(-50%);min-width:196px;
+      border-top:3px solid var(--yellow);z-index:10;
+    }
+    .tooltip-name{font-weight:800;color:var(--navy);margin-bottom:3px;font-size:0.88rem;}
+    .stars{color:#B8960C;letter-spacing:1px;}
+    .tooltip-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;}
+    .ttag{
+      background:var(--yellow-lt);color:#4a3800;
+      font-size:0.67rem;font-weight:700;padding:2px 8px;border-radius:4px;
+      border:1px solid var(--border);
+    }
+    .map-legend{
+      background:#fafafa;padding:10px 16px;display:flex;gap:20px;
+      font-size:0.75rem;color:#555;border-top:2px solid var(--yellow);align-items:center;
+    }
+
+    /* STATS BAR */
+    .stats-bar{background:var(--yellow);padding:36px 0;border-top:3px solid var(--yellow-dk);border-bottom:3px solid var(--yellow-dk);}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+    .stat-num{font-size:2rem;font-weight:900;color:var(--navy);line-height:1;}
+    .stat-label{font-size:0.85rem;color:#4a3800;margin-top:6px;font-weight:600;line-height:1.4;}
+    .stat-div{border-left:2px solid rgba(0,0,0,0.10);}
+
+    /* PROBLEM */
+    .problem{padding:88px 0;background:var(--white);}
+    .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+    .problem-cards{display:flex;flex-direction:column;gap:14px;}
+    .problem-card{
+      display:flex;gap:16px;align-items:flex-start;
+      background:var(--yellow-lt);border-radius:var(--radius);padding:20px;
+      border-left:4px solid var(--yellow-dk);
+    }
+    .problem-icon{font-size:1.6rem;flex-shrink:0;line-height:1.3;}
+    .problem-card h4{font-weight:800;margin-bottom:4px;font-size:0.97rem;color:var(--navy);}
+    .problem-card p{font-size:0.87rem;color:var(--muted);line-height:1.6;}
+
+    /* FEATURES */
+    .features{padding:88px 0;background:var(--yellow-lt);text-align:center;border-top:3px solid var(--border);}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .feature-card{
+      background:var(--white);border-radius:var(--radius);padding:32px 24px;
+      box-shadow:var(--shadow);border-top:4px solid var(--yellow);
+      transition:transform .2s,box-shadow .2s;text-align:left;
+    }
+    .feature-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,0.12);}
+    .feature-icon{
+      width:54px;height:54px;border-radius:10px;
+      background:var(--yellow);display:flex;align-items:center;
+      justify-content:center;font-size:1.4rem;margin-bottom:18px;
+    }
+    .feature-card h3{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:10px;}
+    .feature-card p{font-size:0.88rem;color:var(--muted);line-height:1.65;}
+
+    /* HOW IT WORKS */
+    .how{padding:88px 0;background:var(--white);text-align:center;}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;}
+    .steps::before{
+      content:'';position:absolute;top:36px;left:18%;right:18%;
+      height:2px;background:var(--yellow-dk);border-radius:2px;
+    }
+    .step{text-align:center;}
+    .step-num{
+      width:72px;height:72px;border-radius:50%;
+      background:var(--navy);color:var(--yellow);
+      font-size:1.5rem;font-weight:900;
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 18px;
+      position:relative;z-index:1;border:3px solid var(--yellow-dk);
+    }
+    .step h4{font-size:0.98rem;font-weight:800;margin-bottom:8px;color:var(--navy);}
+    .step p{font-size:0.87rem;color:var(--muted);line-height:1.6;}
+
+    /* SDG */
+    .sdg-section{background:var(--navy);padding:72px 0;text-align:center;}
+    .sdg-section .section-tag{background:var(--yellow);color:var(--navy);}
+    .sdg-section .section-title{color:var(--white);}
+    .sdg-section .section-sub{color:rgba(255,255,255,0.55);margin-bottom:40px;}
+    .sdg-badges{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+    .sdg-badge{
+      background:rgba(255,255,255,0.05);border-radius:10px;padding:28px 32px;
+      min-width:220px;border-top:4px solid var(--yellow);
+      border:1px solid rgba(255,209,0,0.25);border-top:4px solid var(--yellow);
+    }
+    .sdg-num{font-size:2.6rem;font-weight:900;color:var(--yellow);line-height:1;}
+    .sdg-name{font-size:0.76rem;color:rgba(255,255,255,0.5);margin-top:4px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;}
+    .sdg-badge p{font-size:0.78rem;color:rgba(255,255,255,0.55);margin-top:10px;line-height:1.55;}
+
+    /* TESTIMONIALS */
+    .testimonials{padding:88px 0;background:var(--white);text-align:center;}
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+    .testimonial-card{
+      background:var(--white);border-radius:var(--radius);padding:26px;
+      box-shadow:var(--shadow);text-align:left;
+      border:1px solid #EBEBEB;border-top:4px solid var(--yellow);
+    }
+    .quote-mark{font-size:2.8rem;color:var(--yellow-dk);line-height:0.6;margin-bottom:14px;display:block;font-family:Georgia,serif;}
+    .testimonial-card p{font-size:0.9rem;color:var(--muted);line-height:1.65;font-style:italic;}
+    .testimonial-author{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid #eee;}
+    .author-avatar{
+      width:40px;height:40px;border-radius:50%;
+      background:var(--yellow);color:var(--navy);
+      display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.9rem;
+      flex-shrink:0;
+    }
+    .author-name{font-weight:800;font-size:0.88rem;color:var(--navy);}
+    .author-role{font-size:0.76rem;color:var(--muted);}
+    .review-stars{color:#B8960C;font-size:0.82rem;margin-top:2px;}
+
+    /* SIGNUP */
+    .signup{padding:96px 0;background:var(--yellow);text-align:center;border-top:3px solid var(--yellow-dk);}
+    .signup-box{
+      background:var(--white);border:2px solid var(--yellow-dk);
+      border-radius:12px;padding:52px 44px;max-width:620px;margin:0 auto;
+      box-shadow:0 8px 40px rgba(0,0,0,0.12);
+    }
+    .signup-box .section-tag{background:var(--navy);color:var(--yellow);}
+    .signup-title{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;color:var(--navy);margin-bottom:10px;}
+    .signup-sub{color:var(--muted);font-size:0.97rem;margin-bottom:4px;line-height:1.6;}
+    .signup-form{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;justify-content:center;}
+    .signup-form input{
+      flex:1;min-width:240px;padding:14px 20px;
+      border:2px solid #DDD;border-radius:6px;
+      font-size:0.95rem;color:var(--navy);outline:none;
+      transition:border .2s,box-shadow .2s;font-family:inherit;background:#fff;
+    }
+    .signup-form input:focus{border-color:var(--yellow-dk);box-shadow:0 0 0 3px rgba(200,168,0,0.20);}
+    .signup-form .cta-btn{
+      background:var(--navy);color:var(--yellow);
+      padding:14px 28px;border-radius:6px;
+      font-size:0.97rem;font-weight:800;letter-spacing:0.3px;
+      border:none;cursor:pointer;font-family:inherit;white-space:nowrap;
+      transition:background .2s,transform .15s;
+      box-shadow:0 3px 12px rgba(26,26,46,0.30);
+    }
+    .signup-form .cta-btn:hover{background:#2e2e50;transform:translateY(-2px);}
+    .signup-note{font-size:0.78rem;color:var(--muted);margin-top:14px;}
+    #signupSuccess{
+      display:none;margin-top:16px;padding:14px 20px;
+      background:var(--yellow-lt);border:1.5px solid var(--yellow-dk);
+      border-radius:8px;color:var(--navy);font-weight:700;font-size:0.92rem;
+    }
+
+    /* FOOTER */
+    footer{background:var(--navy);color:rgba(255,255,255,0.55);padding:52px 0 28px;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+    .footer-brand .logo{color:var(--yellow);}
+    .footer-brand p{font-size:0.86rem;line-height:1.65;margin-top:12px;color:rgba(255,255,255,0.45);}
+    .footer-col h5{color:var(--yellow);font-size:0.88rem;font-weight:800;margin-bottom:14px;letter-spacing:0.5px;}
+    .footer-col a{display:block;font-size:0.84rem;margin-bottom:9px;color:rgba(255,255,255,0.45);transition:color .2s;}
+    .footer-col a:hover{color:var(--yellow);}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:22px;display:flex;justify-content:space-between;font-size:0.8rem;flex-wrap:wrap;gap:8px;color:rgba(255,255,255,0.35);}
+    .fbadge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,209,0,0.08);border-radius:4px;padding:4px 10px;font-size:0.76rem;color:rgba(255,209,0,0.75);border:1px solid rgba(255,209,0,0.15);}
+
+    @media(max-width:768px){
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .stat-div:nth-child(3){border-left:none;}
+      .problem-grid,.features-grid,.steps,.testimonial-grid,.footer-grid{grid-template-columns:1fr;}
+      .steps::before{display:none;}
+      .nav-links{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">
+      <span class="logo-icon">🚽</span>
+      AccessLoo
+    </div>
+    <div class="nav-links">
+      <a href="#problem">The Problem</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#sdg">Our Mission</a>
+      <a href="#signup" class="nav-cta">Get Early Access</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🌍 Supporting UN SDG 6 and SDG 11 &nbsp;&middot;&nbsp; Accessible Cities for All</div>
+    <h1>
+      Find the right facility.<br>
+      <span class="tagline">Know before you go.</span>
+    </h1>
+    <p class="hero-sub">
+      AccessLoo maps and rates public toilets using verified community data.
+      Cleanliness, wheelchair access, baby changing, and specialist filters
+      — information that actually matters, right when you need it.
+    </p>
+    <div class="hero-cta">
+      <a href="#signup" class="btn-primary">Get Early Access</a>
+      <a href="#how" class="btn-outline">See How It Works</a>
+    </div>
+
+    <!-- MAP MOCK -->
+    <div class="hero-visual">
+      <div class="map-mock">
+        <div class="map-bar">
+          <span style="font-size:0.95rem">🔍</span>
+          <div class="map-search">Accessible toilets near Birmingham City Centre&hellip;</div>
+          <button class="map-btn">Search</button>
+        </div>
+        <div class="map-body">
+          <div class="map-grid"></div>
+          <div class="map-road map-road-h" style="top:43%"></div>
+          <div class="map-road map-road-h" style="top:70%"></div>
+          <div class="map-road map-road-v" style="left:31%"></div>
+          <div class="map-road map-road-v" style="left:63%"></div>
+
+          <!-- Pin 1: green with tooltip -->
+          <div class="map-pin pin-green" style="left:34%;top:51%;">
+            <div class="map-tooltip">
+              <div class="tooltip-name">New Street Station WC</div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div style="font-size:0.71rem;color:#888;margin-top:2px;">42 reviews &middot; 80 m away</div>
+              <div class="tooltip-tags">
+                <span class="ttag">&#9855; Accessible</span>
+                <span class="ttag">&#128116; Baby change</span>
+                <span class="ttag">Clean</span>
+              </div>
+            </div>
+            <div class="pin-body"><span>&#9733;</span></div>
+            <div class="pin-tags">
+              <span class="pin-tag">&#9855; Accessible</span>
+              <span class="pin-tag">&#128116; Baby change</span>
+            </div>
+          </div>
+
+          <!-- Pin 2: amber -->
+          <div class="map-pin pin-amber" style="left:64%;top:72%;">
+            <div class="pin-body"><span>!</span></div>
+            <div class="pin-tags">
+              <span class="pin-tag">&#9855; Wheelchair</span>
+              <span class="pin-tag">Needs attention</span>
+            </div>
+          </div>
+
+          <!-- Pin 3: green -->
+          <div class="map-pin pin-green" style="left:52%;top:29%;">
+            <div class="pin-body"><span>&#9733;</span></div>
+            <div class="pin-tags">
+              <span class="pin-tag">&#9855; Accessible</span>
+              <span class="pin-tag">Gender neutral</span>
+            </div>
+          </div>
+
+          <!-- Pin 4: red -->
+          <div class="map-pin pin-red" style="left:18%;top:62%;">
+            <div class="pin-body"><span>&#10005;</span></div>
+            <div class="pin-tags">
+              <span class="pin-tag">No accessibility data</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-legend">
+          <span style="color:#218c55;font-weight:700;">&#9632;</span>&nbsp;Highly rated
+          &nbsp;&nbsp;
+          <span style="color:#c47b00;font-weight:700;">&#9632;</span>&nbsp;Average
+          &nbsp;&nbsp;
+          <span style="color:#c0392b;font-weight:700;">&#9632;</span>&nbsp;Needs improvement
+          <span style="margin-left:auto;color:var(--yellow-dk);font-weight:700;cursor:pointer;font-size:0.8rem;">Filter &#9662;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-num">12,400+</div>
+        <div class="stat-label">Toilets mapped across the UK</div>
+      </div>
+      <div class="stat-div">
+        <div class="stat-num">500,000</div>
+        <div class="stat-label">People in the UK living with IBD</div>
+      </div>
+      <div class="stat-div">
+        <div class="stat-num">47%</div>
+        <div class="stat-label">Decline in public toilets since 2010</div>
+      </div>
+      <div class="stat-div">
+        <div class="stat-num">9.0 / 10</div>
+        <div class="stat-label">Mean usefulness score in beta testing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <span class="section-tag">The Problem</span>
+        <h2 class="section-title">When access matters most, existing tools fall short.</h2>
+        <p style="color:var(--muted);font-size:0.97rem;line-height:1.75;margin-bottom:28px;">
+          For millions of people — those living with Crohn's disease or IBD, wheelchair users,
+          parents with young children, and older adults — finding a suitable public toilet is
+          not a matter of convenience. It is a health and safety requirement. No mainstream
+          mapping tool was built with these needs in mind.
+        </p>
+        <a href="#signup" class="btn-primary">Join the Waitlist</a>
+      </div>
+      <div class="problem-cards">
+        <div class="problem-card">
+          <div class="problem-icon">🗺️</div>
+          <div>
+            <h4>Generic maps omit critical detail</h4>
+            <p>Google Maps confirms a toilet exists. It does not tell you whether the accessible cubicle is unlocked, whether an emergency cord is fitted, or whether baby changing is available.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🧻</div>
+          <div>
+            <h4>Static data goes out of date</h4>
+            <p>Published facility guides become unreliable within weeks. AccessLoo's community model ensures every rating reflects a real, recent visit — updated continuously by users.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">♿</div>
+          <div>
+            <h4>Accessibility is treated as secondary</h4>
+            <p>No mainstream platform simultaneously rates toilets across wheelchair access, step-free entry, grab-rail provision, and gender-neutral facilities. AccessLoo does.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <span class="section-tag">Features</span>
+    <h2 class="section-title">Designed around the needs that matter.</h2>
+    <p class="section-sub">Every feature in AccessLoo was shaped by direct user research with IBD patients, wheelchair users, and carers.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚽</div>
+        <h3>Real-Time Nearby Map</h3>
+        <p>View all public toilets within walking distance, colour-coded by community rating. Filter by accessibility, opening hours, baby facilities, and more — instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>Multi-Dimension Ratings</h3>
+        <p>Community members rate facilities across cleanliness, accessibility, safety, facilities, and overall experience. Every rating is timestamped so you always see the most current picture.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏃</div>
+        <h3>Urgent Access Mode</h3>
+        <p>A dedicated mode that surfaces the nearest open, accessible, and highly rated facility with a single tap. Designed specifically for users for whom time is the critical variable.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧻</div>
+        <h3>Specialist Filters</h3>
+        <p>Filter by IBD-friendly, step-free, grab-rail, gender-neutral, baby-changing, and more. AccessLoo surfaces the right facility for your specific requirements, not a generic list.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Privacy by Design</h3>
+        <p>Browse anonymously without an account. Location data is used only in the moment you search and never stored or shared. GDPR compliant and transparent by default.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Community Contribution</h3>
+        <p>Every rating you leave improves the map for the next person. AccessLoo's model is built on collective knowledge — accurate because it is human, not automated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <span class="section-tag">How It Works</span>
+    <h2 class="section-title">Three steps. Complete information.</h2>
+    <p class="section-sub">From search to decision in under ten seconds — and every visit you rate improves the experience for everyone who follows.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Search Your Location</h4>
+        <p>Open AccessLoo and see nearby facilities instantly, ranked by rating and distance. No account required to search.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Apply Your Filters</h4>
+        <p>Select the accessibility requirements that matter to you: wheelchair access, baby changing, gender-neutral facilities, or Urgent Access Mode.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Rate and Contribute</h4>
+        <p>After your visit, leave a quick rating. Your experience directly improves the map for thousands of other users and contributes to SDG 6 sanitation data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SDG MISSION -->
+<section class="sdg-section" id="sdg">
+  <div class="container">
+    <span class="section-tag">Our Mission</span>
+    <h2 class="section-title">Built on the UN Sustainable Development Goals.</h2>
+    <p class="section-sub">AccessLoo's design is anchored in two global commitments — not as a badge of intent, but as a core operating principle that shapes every feature decision.</p>
+    <div class="sdg-badges">
+      <div class="sdg-badge">
+        <div class="sdg-num">SDG 6</div>
+        <div class="sdg-name">Clean Water and Sanitation</div>
+        <p>Target 6.2: Achieve access to adequate and equitable sanitation for all, with particular attention to the needs of women and girls and those in vulnerable situations.</p>
+      </div>
+      <div class="sdg-badge">
+        <div class="sdg-num">SDG 11</div>
+        <div class="sdg-name">Sustainable Cities and Communities</div>
+        <p>Target 11.7: Provide universal access to safe, inclusive, and accessible public spaces, particularly for vulnerable persons, women, children, and persons with disabilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <span class="section-tag">User Voices</span>
+    <h2 class="section-title">What our beta users told us.</h2>
+    <p class="section-sub">AccessLoo was tested with twelve participants across a structured usability study. These are their words.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>I have Crohn's disease and I used to plan every trip around where I already knew a toilet was. AccessLoo changed that. For the first time, I felt confident simply going into the city.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah R.</div>
+            <div class="author-role">IBD patient, Birmingham</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>As a wheelchair user, most apps simply confirm a toilet exists. AccessLoo tells me whether the accessible cubicle is actually functional and what the entry conditions are. That detail is everything.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div>
+            <div class="author-name">Marcus K.</div>
+            <div class="author-role">Wheelchair user, Manchester</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Taking a toddler anywhere used to mean scanning every café for baby-changing facilities. The specialist filter in AccessLoo removes that uncertainty entirely and saves meaningful time on every outing.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JP</div>
+          <div>
+            <div class="author-name">Jess P.</div>
+            <div class="author-role">Parent, London</div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="signup">
+  <div class="container">
+    <div class="signup-box">
+      <span class="section-tag">Early Access</span>
+      <h2 class="signup-title">Be the first to use AccessLoo.</h2>
+      <p class="signup-sub">Join the waitlist and help build the UK's most comprehensive, community-verified toilet map. Launching in Birmingham first.</p>
+      <form class="signup-form" onsubmit="handleSubmit(event)">
+        <input type="email" id="emailInput" placeholder="Enter your email address" required/>
+        <button type="submit" class="cta-btn">Get Early Access</button>
+      </form>
+      <p class="signup-note">&#128274; No spam. No data sharing. GDPR compliant. Unsubscribe at any time.</p>
+      <div id="signupSuccess">&#10003;&nbsp; You are on the list. We will be in touch shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">🚽</span>
+          AccessLoo
+        </div>
+        <p>Community-powered public toilet ratings for a more accessible, inclusive United Kingdom. Built in support of UN SDG 6 and SDG 11.</p>
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="fbadge">SDG 6</span>
+          <span class="fbadge">SDG 11</span>
+          <span class="fbadge">GDPR Compliant</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#">Find a Facility</a>
+        <a href="#">Add a Listing</a>
+        <a href="#">Submit a Rating</a>
+        <a href="#">Urgent Access Mode</a>
+      </div>
+      <div class="footer-col">
+        <h5>About</h5>
+        <a href="#">Our Mission</a>
+        <a href="#">SDG Commitment</a>
+        <a href="#">Research</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility Statement</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 AccessLoo. All rights reserved.</span>
+      <span>Designed for the 500,000 people in the UK living with IBD, and everyone who deserves better access.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e){
+    e.preventDefault();
+    document.getElementById('signupSuccess').style.display='block';
+    document.getElementById('emailInput').value='';
+  }
+</script>
+</body>
+</html>
